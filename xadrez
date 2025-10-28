@@ -1,0 +1,43 @@
+#include <iostream>
+#include <vector>
+
+const int TAMANHO_TABULEIRO = 8;
+
+// Define o tipo para o nosso tabuleiro (Matriz de 8x8 de caracteres)
+typedef std::vector<std::vector<char>> Tabuleiro;
+
+//Inicializar o tabuleiro com a posição inicial do xadrez
+Tabuleiro inicializarTabuleiro() {
+    // Cria uma matriz 8x8
+    Tabuleiro tabuleiro(TAMANHO_TABULEIRO, std::vector<char>(TAMANHO_TABULEIRO, '.'));
+
+    //Peças pretas
+    tabuleiro[0] = {'r', 'n', 'b', 'q', 'k', 'b', 'n', 'r'};
+    for (int j = 0; j < TAMANHO_TABULEIRO; ++j) {
+        tabuleiro[1][j] = 'p';
+    }
+
+    // Configuração das peças brancas (letras maiúsculas)
+    for (int j = 0; j < TAMANHO_TABULEIRO; ++j) {
+        tabuleiro[6][j] = 'P';
+    }
+    tabuleiro[7] = {'R', 'N', 'B', 'Q', 'K', 'B', 'N', 'R'};
+
+    return tabuleiro;
+}
+
+// Função para exibir o tabuleiro
+void desenharTabuleiro(const Tabuleiro& tabuleiro) {
+    std::cout << "  A B C D E F G H" << std::endl; // Colunas
+    for (int i = 0; i < TAMANHO_TABULEIRO; ++i) {
+        std::cout << TAMANHO_TABULEIRO - i << " "; // Linhas (8 a 1)
+        for (int j = 0; j < TAMANHO_TABULEIRO; ++j) {
+            std::cout << tabuleiro[i][j] << " ";
+        }
+        std::cout << TAMANHO_TABULEIRO - i << std::endl;
+    }
+    std::cout << "  A B C D E F G H" << std::endl;
+}
+
+    return 0;
+}
